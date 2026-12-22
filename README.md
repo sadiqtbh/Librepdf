@@ -26,21 +26,50 @@ One PDF should not need five different tools and an Adobe subscription.
 
 ## Features
 
-### 1. Read with document tabs
+Everything below is in LibrePDF 0.5.0 for Windows — free, with no account, no subscription, and zero telemetry:
 
-Read and navigate PDFs with document tabs.
+- **Read & navigate** — document tabs, page thumbnails, page navigation, zoom controls, and tool search
+- **Open, create, save & print** — familiar File commands with keyboard shortcuts (Ctrl+O, Ctrl+S, Ctrl+P)
+- **Edit & organize pages** — rotate, insert, delete, extract, and reorder pages; add text and images
+- **Export content** — Word (.docx), PNG, extracted images, HTML, RTF, and plain text
+- **Fill & sign** — text, checkmarks, crosses, dots, lines, dates, initials, and a signature pad
+- **Private by design** — files are processed entirely on your computer; nothing is uploaded
 
-### 2. Organize pages
+### 1. Read & navigate
 
-Rotate, insert, delete, extract and organize pages.
+Open a PDF and find your way around its pages. The tabbed reading workspace brings the document, page thumbnails, page navigation, zoom controls, and tool search into one place, so several documents can stay open side by side in tabs.
 
-### 3. Export anywhere
+<img src="https://raw.githubusercontent.com/sadiqtbh/Librepdf/main/assets/screenshots/01-reading-workspace.png" alt="LibrePDF reading workspace with document tabs, thumbnails, zoom controls, and tool search" width="720" />
 
-Export to Word, PNG, HTML, RTF and plain text.
+### 2. Open, create, save & print
 
-### 4. Fill and sign
+The File menu gathers opening, saving, printing, and PDF creation commands, with keyboard shortcuts beside familiar actions — Ctrl+O to open, Ctrl+S to save, Ctrl+P to print.
 
-Fill text, checkmarks, dates and signatures — with zero telemetry.
+<img src="https://raw.githubusercontent.com/sadiqtbh/Librepdf/main/assets/screenshots/02-file-menu.png" alt="LibrePDF File menu with open, create, save, and print commands" width="720" />
+
+### 3. Edit & organize pages
+
+Rotate pages clockwise or counterclockwise, insert a blank page, delete a page, extract a page range (for example `2-4` or `1,3`), and move pages up or down to reorder a document. You can also add text (standard fonts; text outside Windows-1252 is not supported in this build) and add PNG/JPEG images.
+
+<img src="https://raw.githubusercontent.com/sadiqtbh/Librepdf/main/assets/screenshots/03-edit-and-organize-pages.png" alt="LibrePDF Edit and organize panel with page rotation, insertion, deletion, extraction, and reordering" width="720" />
+
+### 4. Export content
+
+Take the content further: export to Word (.docx), PNG of the current page, extracted images, HTML, RTF, and plain text. Spreadsheet (.xlsx), presentation (.pptx), and PostScript / EPS exports are marked M10 — planned, not yet available in 0.5.0.
+
+<img src="https://raw.githubusercontent.com/sadiqtbh/Librepdf/main/assets/screenshots/04-export-panel.png" alt="LibrePDF export panel with Word, PNG, image extraction, HTML, RTF, and plain text options" width="720" />
+
+### 5. Fill & sign
+
+Add the missing details on the current page: text, checkmarks, crosses, dots, lines, and today's date, plus initials and a signature drawn on the built-in signature pad. Fill & Sign stamps are placed on the page — this is not certificate-based digital signing.
+
+<img src="https://raw.githubusercontent.com/sadiqtbh/Librepdf/main/assets/screenshots/05-fill-and-sign.png" alt="LibrePDF Fill and Sign panel with text, checkmark, cross, dot, line, date, initials, and signature tools" width="720" />
+
+### 6. Private, free & open
+
+No account. No subscription. Zero telemetry — files are processed entirely on your computer. LibrePDF 0.5.0 is a Windows x64 desktop app released under the MIT License.
+
+<img src="https://raw.githubusercontent.com/sadiqtbh/Librepdf/main/assets/screenshots/06-about-dialog.png" alt="LibrePDF About screen showing version 0.5.0, developer Yeasin Arafat Sadiq, and the MIT License" width="720" />
 
 ## Download
 
