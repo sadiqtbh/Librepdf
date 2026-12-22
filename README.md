@@ -22,6 +22,11 @@ Download from the official site. Latest release: v0.5.0 (see this repo's Release
 
 Source code publishing is in progress — this repository does not contain the app source yet. It currently holds releases and project files under the MIT license; the source tree will be added here.
 
+## Official links
+
+- Official website: https://librepdf.sadiqtbh.app
+- App page: https://sadiqtbh.dev/apps/librepdf
+
 ## Privacy
 
 No account. No subscription. Zero telemetry.
