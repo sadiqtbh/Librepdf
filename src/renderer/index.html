@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LibrePDF</title>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{"imports": {
+  "pdf-lib": "../../node_modules/pdf-lib/dist/pdf-lib.esm.js",
+  "pdfjs-dist": "../../node_modules/pdfjs-dist/build/pdf.mjs"
+}}
+</script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark">L</span><strong>LibrePDF</strong><span class="ver">0.5.0</span></div>
+  <div id="tabs" role="tablist"></div>
+  <input id="tool-search" type="search" placeholder="Search tools…" aria-label="Search tools">
+</header>
+<div id="toolbar">
+  <button data-action="open">Open <kbd>Ctrl+O</kbd></button>
+  <button data-action="create">Create PDF</button>
+  <button data-action="save">Save <kbd>Ctrl+S</kbd></button>
+  <button data-action="print">Print <kbd>Ctrl+P</kbd></button>
+  <span class="sep"></span>
+  <button data-action="prev-page">‹ Page</button>
+  <span id="page-label">No document</span>
+  <button data-action="next-page">Page ›</button>
+  <button data-action="zoom-out">−</button>
+  <span id="zoom-label">100%</span>
+  <button data-action="zoom-in">+</button>
+</div>
+<main>
+  <aside id="thumbs" aria-label="Page thumbnails"></aside>
+  <section id="viewer">
+    <div id="empty">
+      <h1>Your documents. Freely managed.</h1>
+      <p>Open a PDF to read, organize pages, export content, and fill in the details.</p>
+      <p class="muted">No account. No subscription. Zero telemetry.</p>
+      <button data-action="open" class="primary">Open PDF</button>
+    </div>
+    <canvas id="page-canvas" hidden></canvas>
+  </section>
+  <aside id="panel">
+    <nav id="panel-tabs">
+      <button data-panel="edit" class="active">Edit &amp; organize</button>
+      <button data-panel="export">Export</button>
+      <button data-panel="fill">Fill &amp; Sign</button>
+      <button data-panel="about">About</button>
+    </nav>
+
+    <div class="panel-page" data-page="edit">
+      <button class="tool" data-action="rotate-cw">Rotate clockwise <em>Ready</em></button>
+      <button class="tool" data-action="rotate-ccw">Rotate counterclockwise <em>Ready</em></button>
+      <button class="tool" data-action="insert-blank">Insert blank page <em>Ready</em></button>
+      <button class="tool" data-action="delete-page">Delete page <em>Ready</em></button>
+      <label class="tool-label">Extract pages (e.g. 2-4 or 1,3) <em>Ready</em>
+        <span class="row"><input id="extract-range" placeholder="2-4"><button data-action="extract">Extract</button></span>
+      </label>
+      <button class="tool" data-action="move-up">Move page up (organize) <em>Ready</em></button>
+      <button class="tool" data-action="move-down">Move page down (organize) <em>Ready</em></button>
+      <label class="tool-label">Add text (standard fonts) <em>Ready</em>
+        <span class="row"><input id="edit-text" placeholder="Text to add"><button data-action="add-text">Add</button></span>
+      </label>
+      <button class="tool" data-action="add-image">Add image (PNG/JPEG) <em>Ready</em></button>
+      <p class="note">Text editing supports standard fonts only; text outside Windows-1252 is not supported in this build. Keep a copy of your original document when trying edits.</p>
+    </div>
+
+    <div class="panel-page" data-page="export" hidden>
+      <button class="tool" data-export="docx">Word (.docx) <em>Ready</em></button>
+      <button class="tool" data-export="png">PNG (current page) <em>Ready</em></button>
+      <button class="tool" data-export="images">Extracted images <em>Ready</em></button>
+      <button class="tool" data-export="html">HTML <em>Ready</em></button>
+      <button class="tool" data-export="rtf">RTF <em>Ready</em></button>
+      <button class="tool" data-export="txt">Plain text <em>Ready</em></button>
+      <button class="tool" disabled>Spreadsheet (.xlsx) <em>M10</em></button>
+      <button class="tool" disabled>Presentation (.pptx) <em>M10</em></button>
+      <button class="tool" disabled>PostScript / EPS <em>M10</em></button>
+      <p class="note">Formats marked M10 are planned, not available in 0.5.0.</p>
+    </div>
+
+    <div class="panel-page" data-page="fill" hidden>
+      <label class="tool-label">Text <em>Ready</em>
+        <span class="row"><input id="fill-text" placeholder="Text to place"><button data-fill="text">Place</button></span>
+      </label>
+      <button class="tool" data-fill="checkmark">Checkmark <em>Ready</em></button>
+      <button class="tool" data-fill="cross">Cross <em>Ready</em></button>
+      <button class="tool" data-fill="dot">Dot <em>Ready</em></button>
+      <button class="tool" data-fill="line">Line <em>Ready</em></button>
+      <button class="tool" data-fill="date">Date (today) <em>Ready</em></button>
+      <label class="tool-label">Initials <em>Ready</em>
+        <span class="row"><input id="fill-initials" placeholder="e.g. YAS"><button data-fill="initials">Place</button></span>
+      </label>
+      <div class="tool-label">Signature <em>Ready</em>
+        <canvas id="signature-pad" width="260" height="90"></canvas>
+        <span class="row"><button id="signature-clear">Clear</button><button data-fill="signature">Place signature</button></span>
+      </div>
+      <p class="note">Fill &amp; Sign stamps are placed on the current page. This is not certificate-based digital signing.</p>
+    </div>
+
+    <div class="panel-page" data-page="about" hidden>
+      <h2>LibrePDF 0.5.0</h2>
+      <p>A free Windows PDF workspace, open to everyone.</p>
+      <p>Developer: <strong>Yeasin Arafat Sadiq</strong>, software developer<br>
+      <a href="https://sadiqtbh.dev">sadiqtbh.dev</a> · <a href="https://librepdf.sadiqtbh.app">librepdf.sadiqtbh.app</a></p>
+      <p>MIT License. No account. No subscription. Zero telemetry — files are processed entirely on your computer.</p>
+    </div>
+  </aside>
+</main>
+<footer><span id="status">Ready.</span><span>LibrePDF by Yeasin Arafat Sadiq — sadiqtbh.dev</span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
