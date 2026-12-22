@@ -77,4 +77,11 @@ MIT — see [LICENSE](LICENSE).
 
 Issues and feedback welcome.
 
-Built by **Yeasin Arafat Sadiq**, software developer — https://sadiqtbh.dev · All apps: https://sadiqtbh.dev/apps
+---
+
+## 👨‍💻 Developer & Attribution
+
+Developed by **Yeasin Arafat Sadiq**  
+🌐 **Official Website**: [https://librepdf.sadiqtbh.app](https://librepdf.sadiqtbh.app)  
+👨‍💻 **Developer Portfolio**: [https://www.sadiqtbh.dev](https://www.sadiqtbh.dev)  
+🐙 **GitHub Profile**: [@sadiqtbh](https://github.com/sadiqtbh)
