@@ -2,8 +2,7 @@
 
 <img src="https://sadiqtbh.dev/assets/app-icons/librepdf.webp" alt="LibrePDF icon" width="128" height="128" />
 
-# LibrePDF
-
+# [Open Source] LibrePDF
 **A free Windows PDF workspace, open to everyone.**
 
 One PDF should not need five different tools and an Adobe subscription.
