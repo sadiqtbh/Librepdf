@@ -2,7 +2,11 @@
 
 <img src="https://sadiqtbh.dev/assets/app-icons/librepdf.webp" alt="LibrePDF icon" width="128" height="128" />
 
-# [Open Source] LibrePDF
+# LibrePDF
+
+> [!IMPORTANT]
+> **🌟 100% Open Source & Free** — the full source code is public in this repo under the [MIT license](LICENSE). If it helps you, [⭐ star this repo](https://github.com/sadiqtbh/Librepdf/stargazers) — it really helps other people find it.
+
 **A free Windows PDF workspace, open to everyone.**
 
 One PDF should not need five different tools and an Adobe subscription.
